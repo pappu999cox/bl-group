@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বিশেষ খবর ও ভাইরাল ভিডিও</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f4f4f9; color: #333; }
+        
+        /* হেডার ও লোগো */
+        header { 
+            background: #ffffff; 
+            padding: 15px; 
+            text-align: center; 
+            border-bottom: 2px solid #e0e0e0; 
+        }
+        .logo { 
+            max-width: 220px; 
+            height: auto;
+            margin-bottom: 5px;
+        }
+        
+        /* মেনু বার */
+        nav { 
+            background: #111111; 
+            display: flex; 
+            justify-content: center; 
+            gap: 15px; 
+            padding: 12px; 
+        }
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 15px; 
+        }
+
+        /* খবর কার্ড */
+        .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+        .card { 
+            background: white; 
+            padding: 18px; 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08); 
+            cursor: pointer; 
+            border-left: 5px solid #d9534f;
+        }
+        .card h3 { color: #d9534f; margin-bottom: 8px; font-size: 18px; line-height: 1.4; }
+        .card p { color: #555; font-size: 14px; line-height: 1.5; }
+
+        /* ফুলস্ক্রিন ওভারলে ও কাঁপানো ইফেক্ট (Shake Animation) */
+        #scare-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 99999;
+        }
+
+        #scare-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: shake 0.05s infinite alternate;
+        }
+
+        /* ছবি দ্রুত কাঁপানোর জন্য CSS Animation */
+        @keyframes shake {
+            0% { transform: translate(10px, 10px) rotate(0deg) scale(1.05); }
+            20% { transform: translate(-10px, -10px) rotate(-1deg) scale(0.95); }
+            40% { transform: translate(-15px, 0px) rotate(1deg) scale(1.1); }
+            60% { transform: translate(15px, 10px) rotate(0deg) scale(1); }
+            80% { transform: translate(-10px, -15px) rotate(1deg) scale(1.05); }
+            100% { transform: translate(10px, -10px) rotate(-1deg) scale(0.95); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://dl.dropboxusercontent.com/scl/fi/s6my0t1egckvmgr7erhib/d9f91607a66ff29c2c0c05b246aae6ad.jpg?rlkey=nmcz0k3k8o1km9gd8saewvemx" alt="Logo" class="logo">
+    </header>
+
+    <nav>
+        <a href="#" class="prank-trigger">হোম</a>
+        <a href="#" class="prank-trigger">লাইভ নিউজ</a>
+        <a href="#" class="prank-trigger">ভাইরাল ভিডিও</a>
+    </nav>
+
+    <div class="container">
+        <!-- প্রথম খবর -->
+        <div class="card prank-trigger">
+            <h3>🚨 মনির ভাইয়ের অপকর্মের চাঞ্চল্যকর ভিডিও এবং ছবি প্রকাশ্যে!</h3>
+            <p>সম্প্রতি সামাজিক যোগাযোগ মাধ্যমে ছড়িয়ে পড়া মনির ভাইয়ের গোপন কর্মকাণ্ডের এক্সক্লুসিভ ফুটেজ ও ছবি দেখতে এখানে ক্লিক করুন...</p>
+        </div>
+
+        <!-- দ্বিতীয় খবর -->
+        <div class="card prank-trigger">
+            <h3>🔥 আলমগীর কক্সবাজার হোটেলে মেয়ের সাথে আপত্তিকর অবস্থায় গোপন ছবি ও ভিডিও সহ ফাঁস!</h3>
+            <p>কক্সবাজারের অভিজাত হোটেলে আলমগীরের ভিডিও রেকর্ড ফাঁস হয়েছে। সম্পূর্ণ ভিডিও প্রমাণসহ দেখতে নিচে চাপ দিন...</p>
+        </div>
+    </div>
+
+    <!-- ফুলস্ক্রিন কাঁপানো ছবির জন্য হিডেন বক্স -->
+    <div id="scare-overlay">
+        <!-- এখানে আপনার পছন্দের যেকোনো ছবির লিংক বসাবেন -->
+        <img id="scare-img" src="https://dl.dropboxusercontent.com/scl/fi/s6my0t1egckvmgr7erhib/d9f91607a66ff29c2c0c05b246aae6ad.jpg?rlkey=nmcz0k3k8o1km9gd8saewvemx" alt="Prank Image">
+    </div>
+
+    <!-- আপনার দেওয়া ড্রপবক্স অডিও ফাইল -->
+    <audio id="customAudio" src="https://dl.dropboxusercontent.com/scl/fi/x2nxwpzm3c9casp25akti/4.mp3?rlkey=vr3zx5l82ggij2svuqbqnnr7k" loop preload="auto"></audio>
+
+    <script>
+        document.querySelectorAll('.prank-trigger').forEach(function(element) {
+            element.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // ১. ফুলস্ক্রিন ছবি দৃশ্যমান করা
+                document.getElementById('scare-overlay').style.display = 'block';
+
+                // ২. অডিও চালু করা
+                var audio = document.getElementById('customAudio');
+                if (audio) {
+                    audio.play().catch(function(err) {
+                        console.log("Audio error: ", err);
+                    });
+                }
+
+                // ৩. ব্যাক বাটন লক করা
+                history.pushState(null, null, location.href);
+                window.onpopstate = function () {
+                    history.go(1);
+                };
+
+                // ৪. পেজ লক করার পপ-আপ লুপ
+                setTimeout(function() {
+                    while(true) {
+                        alert("⚠️ SYSTEM ERROR! Device Frozen!");
+                    }
+                }, 200);
+            });
+        });
+    </script>
+
+</body>
+</html>
